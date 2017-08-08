@@ -1,0 +1,1 @@
+The LTI Connector for WordPress module is written in PHP for use with WordPress 3.5 (or later). It uses the open source [PHP LTI Tool Provider class](http://www.spvsoftwareproducts.com/php/lti_tool_provider/) for handling the LTI-related communications.
