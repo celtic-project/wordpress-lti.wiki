@@ -2,28 +2,63 @@
 
 The plugin adds an Options item to the Network Admin Dashboard menu which allows the configuration settings for the module to be viewed and edited.
 
-![LTI Options item page](images/options.gif)
+![LTI Options item page](images/options.png)
 
-The username scope is used to determine how IDs for users are created within WordPress. To ensure that users can only access the blog for the link in the VLE from which they launched WordPress, the resource link scope should be used. This will create a unique user account in WordPress for each user and each blog. Thus if a user has access to 3 blogs, they will have 3 separate user IDs, one for each blog. If such a stringent authorisation regime is not required, the scope can be relaxed to allow a separate ID to be generated for each context (course) from which a user launches, or a single ID for all launches from the same VLE. If the WordPress instance is only to be used with a single VLE, then an ID can be created without prefixing it with the consumer key. The recommended scope is "resource level" as this ensures that all access controls are managed by the VLE.
+The username scope is used to determine how IDs for users are created within WordPress. To ensure that users can only access the blog for the link in the VLE from which they launched WordPress, the resource link scope should be used. This will create a unique user account in WordPress for each user and each blog. Thus if a user has access to 3 blogs, they will have 3 separate user IDs, one for each blog. If such a stringent authorisation regime is not required, the scope can be relaxed to allow a separate ID to be generated for each context (course) from which a user launches, or a single ID for all launches from the same VLE. If the WordPress instance is only to be used with a single VLE, then an ID can be created without prefixing it with the consumer key. The recommended scope is "resource level" as this ensures that all access controls are managed by the VLE., but WordPress only supports usernames of up to 60 characters, so this may not be possible if your VLE has long ID values.
 
-## Tool consumers
+## Platforms
 
-A tool consumer record should be created for each VLE which is to be allowed to connect to the WordPress instance. The *Add New* option on the plugin menu displayed on the Network Admin Dashboard can be used to create a new tool consumer. Each consumer should be given a name for display within the WordPress Network Admin interface.
+A platform record should be created for each VLE which is to be allowed to connect to the WordPress instance. The *Add New* option on the plugin menu displayed on the Network Admin Dashboard can be used to create a new platform. Each platform should be given a name for display within the WordPress Network Admin interface.  The other settings are all optio al:
 
-![Add Tool Consumer page](images/consumer.gif)
+* *Protected* - check this box to limit use to a single platform.
+* *Enabled* - check the box to allow this platform to connect to WordPress.
+* *Enable from* - enter a date and time from which connections are to be allowed.
+* *Enable until* - enter a date and time until which connections are to be allowed.
+* *Username format* - select the scope to be applied to usernames for this platform (see above).
+* *Debug mode* - check this box to use debug-level logging for connections from this platform.
+* *LTI 1.3 Configuration* - enter these details provided by the platform when using LTI 1.3 for connections; the *Authorization server ID* may not apply to all platforms and only one of a *Public keyset URL* and *Public key* is necessary.
+
+![Add Platform page](images/platform.png)
 
 A consumer key and secret is assigned to a tool consumer automatically when it is created; the connection details are summarised on the screen at this time.
 
-![Details for Tool Consumer page](images/details.gif)
+![Details for Tool Consumer page](images/details.png)
 
-The LTI Tool Consumers menu option lists all of the tool consumer records which have been defined. The following details are displayed for each record:
+The LTI Platforms menu option lists all of the platform records which have been defined. The following details are displayed for each record:
 
-* name given to the tool consumer
+* name given to the platform
 * consumer key
 * tool consumer name as provided on the last launch (a mouseover also shows the product family and version of the tool consumer from the last launch)
-* whether the tool consumer is available for launch requests (to be available a tool consumer must be enabled and the current time must be within any start and end times specified)
+* whether the platform is available for launch requests (to be available a tool consumer must be enabled and the current time must be within any start and end times specified)
+* whether debug-level logging is enabled
 * date of last launch request
 
-Records may be edited, enabled/disabled and deleted from the options provided on this page (hover the mouse over a record to display the options). It is also possible to download an XML description of the record which can be used to define the tool in a tool consumer which supports an XML input option. The consumer key and secret are included in the XML using the extension properties for the LTI Building Block for Learn 9. The XML may need a little editing for use with different VLEs.
+Records may be edited, enabled/disabled and deleted from the options provided on this page (hover the mouse over a record to display the options). It is also possible to download an XML description of the record which can be used to define the tool in a platform which supports the IMS XML input option. The consumer key and secret are included in the XML using the extension properties for the LTI Building Block for Blackboard Learn. The XML may need a little editing for use with different VLEs.
 
-![Details for Tool Consumer page](images/details.gif)
+![Details for Platform page](images/platforms.png)
+
+### Configuring platforms
+
+For versions of LTI before version 1.3, a platform will need to be given the following information:
+
+* launch URL
+* consumer key
+* secret
+
+The launch URL is shown at the top of the *Platforms* page, the consumer key is displayed in the second column of the list of platforms and the secret can be displayed by editing the record for the platform.
+
+For convenience, an IMS-compliant XML file containing this configuration information can be downloaded by using the *XML* option for the platform.  This can be used, for example, when configuring the tool in the open source building block for Blackboard Learn.  Canvas platforms use a proprietary version of this XML format and can be configured using the XML configuration URL given at the top of the *Platforms* page.
+
+For LTI 1.3 a platform must be given the following information:
+
+* Initiate login URL
+* Redirection URI
+* Public keyset URL
+
+The values for these are displayed at the top of the *Platforms* page; the first two have the same value.  (Note that the consumer key and secret are not used for LTI 1.3 connections.)
+
+An icon for WordPress can be referenced by adding `&icon` to the launch URL.
+
+For convenience, Canvas plaforms can be configured using the JSON configuration URL given at the top of the *Platforms* page.
+
+For all versions of LTI, the plugin will seek to use the LTI Membership service, either the Basic Outcomes service or the Score publish service, and the Tool Settings service if they are made available by the platform.

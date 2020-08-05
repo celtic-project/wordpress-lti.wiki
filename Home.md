@@ -1,4 +1,4 @@
-*LTI Connector for WordPress* is a WordPress plugin which allows the multisite versions of WordPress to act as an IMS LTI tool provider so that its blogs can be linked directly from a course in a VLE. LTI support can be found in most VLEs thereby enabling WordPress to be integrated with ease.
+*LTI Connector for WordPress* is a WordPress plugin which allows the multisite versions of WordPress to act as an IMS LTI Tool so that its blogs can be linked directly from a course in a VLE. LTI support can be found in most VLEs thereby enabling WordPress to be integrated with ease.
 
 This plugin is written by Simon Booth as part of the [JISC](http://www.jisc.ac.uk/)-funded [ceLTIc project](http://www.celtic-project.org/).
 
