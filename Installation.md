@@ -9,7 +9,7 @@ The easiest way to install the source files is to use *composer*:
 
 1. Log into the WordPress server.
 1. Navigate to the `wp-content/plugins` directory of the WordPress installation.
-1. Run the command `composer create-project celtic\wordpress-lti lti`.
+1. Run the command `composer create-project celtic/wordpress-lti lti`.
 
 Alternatively the source files and dependencies can be added manually:
 
