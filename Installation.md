@@ -18,6 +18,36 @@ Alternatively the source files and dependencies can be added manually:
   * the `lti.zip` file available from the [project site in OSCELOT](https://github.com/OSCELOT/wordpress-lti).
 1. Follow the manual instructions in the [LTI class library documentation](https://github.com/celtic-project/LTI-PHP/wiki/Installation) for installing the LTI library and its dependencies.
 
+Finally, create a `config.php` file for your configuration settings.  You can use the `config-dist.php` file as the basis for this.  The following settings are used:
+
+| Name | Description | Default value |
+| ---  | ---         | ---           |
+| `LTI_ID_SCOPE_DEFAULT` | Default username scope | None, see below |
+| `LTI_LOG_LEVEL` | Logging level to use | Util::LOGLEVEL_NONE |
+| `LTI_SIGNATURE_METHOD` | Signature method to use for LTI 1.3 connections | None, see below |
+| `LTI_KID` | A random string to identify the signature key value | None |
+| `LTI_PRIVATE_KEY` | Private key in PEM format | None |
+| `AUTO_ENABLE` | Whether registered platforms should be automatically enabled | False |
+| `ENABLE_FOR_DAYS` | The number of days a registered platform should be enabled for | Unlimited |
+
+The default username scope should be one of the following values:
+* `3` - Prefix the ID with the consumer key and resource ID
+* `2` - Prefix the ID with the consumer key and context ID
+* `1` - Prefix an ID with the consumer key
+* `0` - Use ID value only
+
+See the *Options* section of the *Administration* page of this documentation for more information.
+
+The log level will determine the detail level of the entries in your PHP log file; it should be one of the following:
+* `Util::LOGLEVEL_NONE`
+* `Util::LOGLEVEL_ERROR`
+* `Util::LOGLEVEL_INFO`
+* `Util::LOGLEVEL_DEBUG`
+
+The debug level can be set for connections with specific platforms when it is configure (see the *Adminstration* section of this documentation).
+
+A signature method of `RS256` is recommended as this is the only method required by the IMS specification.
+
 ## Enable the plugin
 
 1. Log into WordPress as a network administrator.
@@ -61,3 +91,14 @@ DROP TABLE wp_lti2_resource_link;
 DROP TABLE wp_lti2_context;
 DROP TABLE wp_lti2_consumer;
 ```
+
+## Dynamic registration
+
+The exchange of details between a platform and a tool to establish an LTI 1.3 connection has the risk of human error, so a process of automatically registering a tool within a platform is available.  At the time of writing, this has only been implemented in Moodle 3.10 and the *saLTIre* test tool pending the public release of the specification.  The endpoint for registration messages is the same as used for other LTI messages (such as launch requests, see above).  By default a source will be created for the platform sending the request, but it will **not** be enabled.  This behaviour can be modified by the adding configuration settings to the `config.php` file (see above); for example:
+
+```
+define('AUTO_ENABLE', true);
+define('ENABLE_FOR_DAYS', 10);
+```
+
+will cause platforms being registered to be enabled for the next 10 days, after which any connection requests will be declined unless it has been updated via the admin interface in WordPress.
