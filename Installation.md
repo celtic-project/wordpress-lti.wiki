@@ -80,17 +80,12 @@ DROP TABLE wp_lti_consumer;
 
 ## Removing the plugin
 
-To completely remove the plugin from the WordPress installation, delete the `plugins/lti` directory and remove the database tables using the following SQL:
+To completely remove the plugin from the WordPress installation use the `Network Deactivate` option on the `Plugins` page in the Network Admin Dashboard, and then select the `Delete` option for the plugin.  To permanently remove the data created by the plugin from the WordPress instance, ensure that the following options have been checked before it is deactivated:
 
-```sql
-DROP TABLE wp_lti2_user_result;
-DROP TABLE wp_lti2_access_token;
-DROP TABLE wp_lti2_nonce;
-DROP TABLE wp_lti2_share_key;
-DROP TABLE wp_lti2_resource_link;
-DROP TABLE wp_lti2_context;
-DROP TABLE wp_lti2_consumer;
-```
+* Delete data on uninstall?
+* Delete LTI blogs on uninstall?
+
+The latter will remove any blogs created via an LTI link, and the former will then remove the LTI tables from the database and the plugin option settings.
 
 ## Dynamic registration
 

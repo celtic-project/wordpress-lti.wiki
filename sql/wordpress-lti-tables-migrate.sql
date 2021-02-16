@@ -61,12 +61,3 @@ INSERT INTO wp_lti2_user_result (resource_link_pk, lti_user_id, lti_result_sourc
   FROM wp_lti_user u INNER JOIN wp_lti2_resource_link r ON u.context_id = r.lti_resource_link_id
     INNER JOIN wp_lti2_consumer c ON r.consumer_pk = c.consumer_pk
   WHERE c.consumer_key = u.consumer_key;
-
--- Plugin settings
-INSERT INTO wp_options (option_name, option_value)
-  SELECT 'lti_options', meta_value
-  FROM wp_sitemeta
-  WHERE meta_key = 'lti_choices';
-
-DELETE FROM wp_sitemeta
-WHERE meta_key = 'lti_choices';
