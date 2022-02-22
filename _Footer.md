@@ -1,1 +1,1 @@
-&copy; 2020 Simon Booth. All Rights Reserved.
+&copy; 2022 Simon Booth and Stephen P Vickers. All Rights Reserved.

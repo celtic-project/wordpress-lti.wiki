@@ -1,1 +1,1 @@
-The LTI Connector for WordPress module is written in PHP for use with WordPress 3.5 (or later) with the MultiSite option enabled. It uses the open source [PHP LTI class library](https://github.com/celtic-project/LTI-PHP) for handling the LTI-related communications.
+The LTI Connector for WordPress module is written in PHP for use with WordPress 3.5 (or later). It uses the open source [PHP LTI class library](https://github.com/celtic-project/LTI-PHP) for handling the LTI-related communications.

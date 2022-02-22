@@ -1,14 +1,25 @@
-## Options
+## Settings
 
-The plugin adds an Options item to the Network Admin Dashboard menu which allows the configuration settings for the module to be viewed and edited.
+The plugin adds a Settings item to the Admin Dashboard menu which allows the configuration options for the module to be viewed and edited.
 
-![LTI Options item page](images/options.png)
+![LTI Settings item page](images/settings.png)
 
-The username scope is used to determine how IDs for users are created within WordPress. To ensure that users can only access the blog for the link in the VLE from which they launched WordPress, the resource link scope should be used. This will create a unique user account in WordPress for each user and each blog. Thus if a user has access to 3 blogs, they will have 3 separate user IDs, one for each blog. If such a stringent authorisation regime is not required, the scope can be relaxed to allow a separate ID to be generated for each context (course) from which a user launches, or a single ID for all launches from the same VLE. If the WordPress instance is only to be used with a single VLE, then an ID can be created without prefixing it with the consumer key. The recommended scope is "resource level" as this ensures that all access controls are managed by the VLE., but WordPress only supports usernames of up to 60 characters, so this may not be possible if your VLE has long ID values.
+The username scope is used to determine how IDs for users are created within WordPress. To ensure that users can only access the blog for the link in the VLE from which they launched WordPress, the resource link scope should be used. This will create a unique user account in WordPress for each user and each blog. Thus if a user has access to 3 blogs, they will have 3 separate user IDs, one for each blog. If such a stringent authorisation regime is not required, the scope can be relaxed to allow a separate ID to be generated for each context (course) from which a user launches, or a single ID for all launches from the same VLE. If the WordPress instance is only to be used with a single VLE, then an ID can be created without prefixing it with the consumer key. For multisite instances of WordPress, the recommended scope is "resource level" as this ensures that all access controls are managed by the VLE., but WordPress only supports usernames of up to 60 characters, so this may not be possible if your VLE has long ID values.  For non-multisite instances of WordPress the global settings is recommended to ensure that usernames for different platforms cannot clash.
+
+The log level will determine the detail level of the entries in your PHP log file; it should be one of the following:
+
+* No logging
+* Log errors only
+* Log error and information messages
+* Log all messages
+
+The last option can be set for connections with specific platforms when it is configured (see below).
+
+For LTI 1.3 connections, a signature method of `RS256` is recommended as this is the only method required to be supported by the IMS specification.
 
 ## Platforms
 
-A platform record should be created for each VLE which is to be allowed to connect to the WordPress instance. The *Add New* option on the plugin menu displayed on the Network Admin Dashboard can be used to create a new platform. Each platform should be given a name for display within the WordPress Network Admin interface.  The other settings are all optio al:
+A platform record should be created for each VLE which is to be allowed to connect to the WordPress instance. The *Add New* option on the plugin menu displayed on the Network Admin Dashboard can be used to create a new platform. Each platform should be given a name for display within the WordPress Network Admin interface.  The other settings are all optional:
 
 * *Protected* - check this box to limit use to a single platform.
 * *Enabled* - check the box to allow this platform to connect to WordPress.
@@ -59,6 +70,6 @@ The values for these are displayed at the top of the *Platforms* page; the first
 
 An icon for WordPress can be referenced by adding `&icon` to the launch URL.
 
-For convenience, Canvas plaforms can be configured using the JSON configuration URL given at the top of the *Platforms* page.
+For convenience, Canvas platforms can be configured using the JSON configuration URL given at the top of the *Platforms* page.
 
 For all versions of LTI, the plugin will seek to use the LTI Membership service, either the Basic Outcomes service or the Score publish service, and the Tool Settings service if they are made available by the platform.
