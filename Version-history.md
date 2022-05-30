@@ -7,3 +7,4 @@
 | 2.1.0 | 17 January 2021 | Add support for registration message (based on the Moodle implementation as the final spec has not yet been published) |
 | 2.2.0 | 16 February 2021 | Reinstate correct location for saving settings values<br>Fix paging of LTI Users table<br>Avoid headers already sent notice<br>Fix bug with deleting blogs<br>Add uninstall options to delete LTI tables and blogs |
 | 3.0.0 | 22 February 2022 | Update slug from "lti" to "lti-tool" to enable it to be accepted into the WordPress plugin repository<br>Add support for non-multisite installations of WordPress<br>Use a WordPress transient to store session data<br>Move default settings from config.php file to Settings page<br>Add username scope options of username and email address<br>Add support for overriding default behaviour via another plugin<br>Simplified interface when synchronising users |
+| 3.0.1 | 24 May 2022 | Fix bug with dynamic registration<br>Minor code updates |
