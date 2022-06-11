@@ -9,3 +9,4 @@
 | 3.0.0 | 22 February 2022 | Update slug from "lti" to "lti-tool" to enable it to be accepted into the WordPress plugin repository<br>Add support for non-multisite installations of WordPress<br>Use a WordPress transient to store session data<br>Move default settings from config.php file to Settings page<br>Add username scope options of username and email address<br>Add support for overriding default behaviour via another plugin<br>Simplified interface when synchronising users |
 | 3.0.1 | 24 May 2022 | Fix bug with dynamic registration<br>Minor code updates |
 | 3.0.2 | 2 June 2022 | Prevent role being set for default site in multisite installations<br>Change lti_tool_save_options from action to filter<br>Ensure ID scope and debug settings are saved when adding a new platform |
+| 3.1.0 | 11 June 2022 | Allow role mapping to be set for individual platforms<br>Enhance extension points<br>Remove last login option |

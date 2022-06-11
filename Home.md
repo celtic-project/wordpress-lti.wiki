@@ -14,5 +14,6 @@ Before downloading the application you can try it out by requesting a [free tria
 * [[Site management]]
   * Membership synchronisation
   * Share keys
+* [[Extension points]]
 * [[Feedback]]
 * [[Version history]]

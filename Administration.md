@@ -15,6 +15,8 @@ The log level will determine the detail level of the entries in your PHP log fil
 
 The last option can be set for connections with specific platforms when it is configured (see below).
 
+The role mapping is the default for all platforms.  This can be overridden when configuring each platform (see below).
+
 For LTI 1.3 connections, a signature method of `RS256` is recommended as this is the only method required to be supported by the IMS specification.
 
 ## Platforms
@@ -27,6 +29,7 @@ A platform record should be created for each VLE which is to be allowed to conne
 * *Enable until* - enter a date and time until which connections are to be allowed.
 * *Username format* - select the scope to be applied to usernames for this platform (see above).
 * *Debug mode* - check this box to use debug-level logging for connections from this platform.
+* *Roles* - use these options to override the default role mapping (see above) for connections from this platform.
 * *LTI 1.3 Configuration* - enter these details provided by the platform when using LTI 1.3 for connections; the *Authorization server ID* may not apply to all platforms and only one of a *Public keyset URL* and *Public key* is necessary.
 
 ![Add Platform page](images/platform.png)
