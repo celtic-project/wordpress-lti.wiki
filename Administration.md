@@ -17,7 +17,7 @@ The last option can be set for connections with specific platforms when it is co
 
 The role mapping is the default for all platforms.  This can be overridden when configuring each platform (see below).
 
-For LTI 1.3 connections, a signature method of `RS256` is recommended as this is the only method required to be supported by the IMS specification.
+For LTI 1.3 connections, a signature method of `RS256` is recommended as this is the only method required to be supported by the 1EdTech specification.
 
 ## Platforms
 
@@ -47,7 +47,7 @@ The LTI Platforms menu option lists all of the platform records which have been 
 * whether debug-level logging is enabled
 * date of last launch request
 
-Records may be edited, enabled/disabled and deleted from the options provided on this page (hover the mouse over a record to display the options). It is also possible to download an XML description of the record which can be used to define the tool in a platform which supports the IMS XML input option. The consumer key and secret are included in the XML using the extension properties for the LTI Building Block for Blackboard Learn. The XML may need a little editing for use with different VLEs.
+Records may be edited, enabled/disabled and deleted from the options provided on this page (hover the mouse over a record to display the options). It is also possible to download an XML description of the record which can be used to define the tool in a platform which supports the 1EdTech XML input option. The consumer key and secret are included in the XML using the extension properties for the LTI Building Block for Blackboard Learn. The XML may need a little editing for use with different VLEs.
 
 ![Details for Platform page](images/platforms.png)
 
@@ -61,7 +61,7 @@ For versions of LTI before version 1.3, a platform will need to be given the fol
 
 The launch URL is shown at the top of the *Platforms* page, the consumer key is displayed in the second column of the list of platforms and the secret can be displayed by editing the record for the platform.
 
-For convenience, an IMS-compliant XML file containing this configuration information can be downloaded by using the *XML* option for the platform.  This can be used, for example, when configuring the tool in the open source building block for Blackboard Learn.  Canvas platforms use a proprietary version of this XML format and can be configured using the XML configuration URL given at the top of the *Platforms* page.
+For convenience, a 1EdTech-compliant XML file containing this configuration information can be downloaded by using the *XML* option for the platform.  This can be used, for example, when configuring the tool in the open source building block for Blackboard Learn.  Canvas platforms use a proprietary version of this XML format and can be configured using the XML configuration URL given at the top of the *Platforms* page.
 
 For LTI 1.3 a platform must be given the following information:
 
@@ -76,3 +76,12 @@ An icon for WordPress can be referenced by adding `&icon` to the launch URL.
 For convenience, Canvas platforms can be configured using the JSON configuration URL given at the top of the *Platforms* page.
 
 For all versions of LTI, the plugin will seek to use the LTI Membership service, either the Basic Outcomes service or the Score publish service, and the Tool Settings service if they are made available by the platform.
+
+## Dynamic registration
+
+The exchange of details between a platform and a tool to establish an LTI 1.3 connection has the risk of human error, so a process of automatically registering a tool within a platform is available.  The endpoint for registration messages is the same as used for other LTI messages (such as launch requests, see above).  By default a source will be created for the platform sending the request, but it will **not** be enabled.  This behaviour can be modified changing the following dynamic registration options:
+
+* Auto enable?
+* Period to auto enable for
+
+For example, check the first option and setting the second to 1 week will cause platforms being registered to be enabled for the next 7 days, after which any connection requests will be declined unless it has been updated via the admin interface in WordPress.

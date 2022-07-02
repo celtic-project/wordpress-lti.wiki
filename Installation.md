@@ -82,12 +82,3 @@ To completely remove the plugin from the WordPress installation use the `Deactiv
 * Delete data on uninstall?
 
 This will remove the LTI tables from the database as well as the plugin option settings.
-
-## Dynamic registration
-
-The exchange of details between a platform and a tool to establish an LTI 1.3 connection has the risk of human error, so a process of automatically registering a tool within a platform is available.  The endpoint for registration messages is the same as used for other LTI messages (such as launch requests, see above).  By default a source will be created for the platform sending the request, but it will **not** be enabled.  This behaviour can be modified changing the following dynamic registration options:
-
-* Auto enable?
-* Period to auto enable for
-
-For example, check the first option and setting the second to 1 week will cause platforms being registered to be enabled for the next 7 days, after which any connection requests will be declined unless it has been updated via the admin interface in WordPress.
