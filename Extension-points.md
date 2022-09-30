@@ -8,6 +8,8 @@ The plugin can be extended by another plugin activated on the same WordPress ser
 * Change the homepage
 * Override the available user ID scope choices
 
+See the [extension plugin written for Pressbooks instances of WordPress](https://github.com/celtic-project/pressbooks-lti-tool) for a working example of how these extension points can be used.
+
 ## Hide a default setting
 
 Selected options on the settings page can be hidden by returning their IDs and default values in an array.  For example, this code stops the `Hide Add User menu?` option from being displayed and set its value to always be checked:
