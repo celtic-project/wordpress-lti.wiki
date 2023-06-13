@@ -10,3 +10,4 @@
 | 3.0.1 | 24 May 2022 | Fix bug with dynamic registration<br>Minor code updates |
 | 3.0.2 | 2 June 2022 | Prevent role being set for default site in multisite installations<br>Change lti_tool_save_options from action to filter<br>Ensure ID scope and debug settings are saved when adding a new platform |
 | 3.1.0 | 11 June 2022 | Allow role mapping to be set for individual platforms<br>Enhance extension points<br>Remove last login option |
+| 3.2.0 | 13 June 2023 | Correct check for saving email address<br>Add settings link to plugins page entryCorrect check for saving email address<br>Ensure settings defined by other plugins are saved when adding a new platform<br>Add support for v5 of ceLTIc LTI library (forthcoming) |
