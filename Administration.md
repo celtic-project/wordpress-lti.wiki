@@ -1,6 +1,17 @@
 ## Settings
 
-The plugin adds a Settings item to the Admin Dashboard menu which allows the configuration options for the module to be viewed and edited.
+The plugin adds an *LTI Platforms* item to the Admin Dashboard menu with sub-menu items of *Add New* and *Settings* (see below).  These items appear for all users who have the *manage_options* (or *manage_network_options* for multisite installations) capability.  This capability can be overridden by using the *lti_tool_admin_menu_page_capability* filter; for example, the following code changes the capability used to be *activate_plugins*:
+
+```
+function lti_tool_filter_admin_menu_page_capability($capability)
+{
+    return 'activate_plugins';
+}
+
+add_filter('lti_tool_admin_menu_page_capability', 'lti_tool_filter_admin_menu_page_capability', 10, 1);
+```
+
+The *Settings* menu item allows the configuration options for the module to be viewed and edited.
 
 ![LTI Settings item page](images/settings.png)
 
