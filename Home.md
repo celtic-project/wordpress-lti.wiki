@@ -9,8 +9,8 @@ Before downloading the application you can try it out by requesting a [free tria
 * [[System requirements]]
 * [[Installation]]
 * [[Administration]]
-  * Options
-  * Tool consumers
+  * Settings
+  * Platforms
 * [[Site management]]
   * Membership synchronisation
   * Share keys
