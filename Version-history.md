@@ -12,4 +12,4 @@
 | 3.1.0 | 11 June 2022 | Allow role mapping to be set for individual platforms<br>Enhance extension points<br>Remove last login option |
 | 3.2.0 | 13 June 2023 | Correct check for saving email address<br>Add settings link to plugins page entry<br>Correct check for saving email address<br>Ensure settings defined by other plugins are saved when adding a new platform<br>Add support for v5 of ceLTIc LTI library (forthcoming) |
 | 3.2.1 | 28 June 2023 | Change capability used for displaying admin menu<br>Fix bug when removing blogs in plugin deletion |
-| 3.2.2 | 17 August 2023 | Fix bug with idScope when using dynamic registration of tools |
+| 3.2.2 | 19 October 2023 | Fix bug with idScope when using dynamic registration of tools<br>Reinstate code to remove unwanted backslashes |
