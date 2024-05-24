@@ -14,3 +14,4 @@
 | 3.2.1 | 28 June 2023 | Change capability used for displaying admin menu<br>Fix bug when removing blogs in plugin deletion |
 | 3.2.2 | 17 August 2023 | Fix bug with idScope when using dynamic registration of tools |
 | 3.2.3 | 19 October 2023 | Reinstate code to remove unwanted backslashes |
+| 3.2.4 | 24 May 2024 | Fix issues with error handling when creating database tables |
