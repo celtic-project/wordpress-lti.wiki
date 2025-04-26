@@ -15,3 +15,4 @@
 | 3.2.2 | 17 August 2023 | Fix bug with idScope when using dynamic registration of tools |
 | 3.2.3 | 19 October 2023 | Reinstate code to remove unwanted backslashes |
 | 3.2.4 | 24 May 2024 | Fix issues with error handling when creating database tables |
+| 3.2.5 | 26 April 2025 | Add error messages for invalid private keys<br>Add option to allow custom parameters to be accepted from the message URL |

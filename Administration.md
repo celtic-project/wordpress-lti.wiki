@@ -17,6 +17,14 @@ The *Settings* menu item allows the configuration options for the module to be v
 
 The username scope is used to determine how IDs for users are created within WordPress. To ensure that users can only access the blog for the link in the VLE from which they launched WordPress, the resource link scope should be used. This will create a unique user account in WordPress for each user and each blog. Thus if a user has access to 3 blogs, they will have 3 separate user IDs, one for each blog. If such a stringent authorisation regime is not required, the scope can be relaxed to allow a separate ID to be generated for each context (course) from which a user launches, or a single ID for all launches from the same VLE. If the WordPress instance is only to be used with a single VLE, then an ID can be created without prefixing it with the consumer key. For multisite instances of WordPress, the recommended scope is "resource level" as this ensures that all access controls are managed by the VLE., but WordPress only supports usernames of up to 60 characters, so this may not be possible if your VLE has long ID values.  For non-multisite instances of WordPress the global settings is recommended to ensure that usernames for different platforms cannot clash.
 
+The *Accept custom parameters in launch URL?* option allows custom parameters to be passed via the query string of the message URL.  This feature can be useful for extensions of this plugin which depend upon custom parameters, as some LTI platforms do not make it easy to include ones specific to a resource link in the message body.  Using this option overcomes this by accepting them from the message URL.  For example, the following message URL is equivalent to sending a custom parameter named `debug` with a value of `true`:
+
+```
+https://mywordpress.site/?lti-tool&custom_debug=true
+```
+
+Note that if a custom parameter is included in both the message body and the message URL, the value of the former will be used.
+
 The log level will determine the detail level of the entries in your PHP log file; it should be one of the following:
 
 * No logging
