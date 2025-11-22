@@ -16,3 +16,4 @@
 | 3.2.3 | 19 October 2023 | Reinstate code to remove unwanted backslashes |
 | 3.2.4 | 24 May 2024 | Fix issues with error handling when creating database tables |
 | 3.2.5 | 26 April 2025 | Add error messages for invalid private keys<br>Add option to allow custom parameters to be accepted from the message URL |
+| 3.2.6 | 22 November 2025 | Fix bug with redirect on logout<br>Fix bug with LTI 1.3 initiate login requests using GET<br>Share settings from ceLTIc LTI Library plugin |
