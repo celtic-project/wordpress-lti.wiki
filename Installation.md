@@ -31,6 +31,20 @@ Alternatively the source files and dependencies can be added manually in one of 
 1. Extract the source files from this repository into a directory named `lti` within the plugins area of your WordPress instance and follow the manual instructions in the [LTI class library documentation](https://github.com/celtic-project/LTI-PHP/wiki/Installation) for installing the LTI library and its dependencies; or
 1. Use the `lti.zip` file available from the [project site in OSCELOT](https://github.com/OSCELOT/wordpress-lti) to add the plugin using the WordPress admin interface.
 
+### PHP cookie settings
+
+In order to minimise the impact of browser security policies when handling LTI messages, the following cookie settings are recommended for the server's PHP configuration:
+
+* `session.cookie_httponly`: `true`
+* Secure (https) servers:
+  * `session.cookie_secure`: `true`
+  * `session.cookie_samesite`: `None; Partitioned`
+  * Non-secure (http) servers:
+    * `session.cookie_secure`: `false`
+    * `session.cookie_samesite`: `Lax`
+
+The plugin will automatically set these settings provided the PHP session is closed at the time it is initialised.  Warning messages are displayed on the *LTI Platforms* admin page if they do not appear to be set to recommended values.  Refer to PHP documentation for the different ways in which the values of these settings can be changed; for example, this plugin attempts to change them using `ini_set` statements.
+
 ## Enable the plugin
 
 1. Log into WordPress as an administrator.

@@ -18,3 +18,4 @@
 | 3.2.5 | 26 April 2025 | Add error messages for invalid private keys<br>Add option to allow custom parameters to be accepted from the message URL |
 | 3.2.6 | 22 November 2025 | Fix bug with redirect on logout<br>Fix bug with LTI 1.3 initiate login requests using GET<br>Share settings from ceLTIc LTI Library plugin |
 | 3.2.7 | 9 September 2026 | Ensures HttpOnly, Secure, and Partitioned attributes are set for LTI-created cookies |
+| 3.2.8 | 10 September 2026 | Add warning if session cookie settings are not as recommended |
